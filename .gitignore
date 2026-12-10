@@ -12,3 +12,4 @@ Thumbs.db
 results/run_log.txt
 results/*_log.txt
 data/PantheonPlusSH0ES_STAT+SYS.cov
+data/desi_gaussian_bao_*.txt
