@@ -4,7 +4,7 @@
 
 Measuring how the Universe expands with **1,590 Type Ia supernovae** from the public Pantheon+
 compilation, using the full statistical + systematic covariance matrix. The inference machinery is
-**written from scratch**:
+**implemented in this repository**, without external sampling libraries:
 
 * an **affine-invariant ensemble MCMC sampler** (Goodman & Weare stretch move, vectorised);
 * convergence diagnostics: **integrated autocorrelation time** (Sokal window) and **split-R̂**;
@@ -28,12 +28,13 @@ equation of state) and flat w₀w<sub>a</sub>CDM (evolving dark energy, CPL para
 * The flat-ΛCDM value **Ω<sub>m</sub> = 0.332 ± 0.018** and the wCDM value **w = −0.90 ± 0.15**
   reproduce the Pantheon+ analysis (Brout et al. 2022: 0.334 ± 0.018 and −0.90 ± 0.14), which
   validates the pipeline end to end.
-* **The expansion is accelerating.** With free curvature, none of the 17,088 independent posterior
-  samples has q₀ ≥ 0, and Ω<sub>Λ</sub> > 0 is preferred by more than 7σ. Today q₀ = −0.50 ± 0.03, and
+* **The expansion is accelerating.** With free curvature, none of the 17,088 thinned posterior
+  samples (about 8,000 effective) has q₀ ≥ 0, and Ω<sub>Λ</sub> > 0 is preferred by more than 7σ. Today q₀ = −0.50 ± 0.03, and
   acceleration began at **z<sub>t</sub> = 0.59 ± 0.04**, about 6 billion years ago.
 * **Occam's razor in action.** Extra parameters barely improve χ² (by less than 0.6), so the Bayesian
   evidence penalises them: ln B = −1.3, −1.9 and −3.0 mildly to moderately favour plain flat ΛCDM on
-  the Jeffreys scale. Supernovae alone cannot detect evolving dark energy; w<sub>a</sub> is essentially
+  the Jeffreys scale. The size of the penalty depends on the prior ranges (listed in `models.py`), which
+  are wide for w₀ and w<sub>a</sub>. Supernovae alone cannot detect evolving dark energy; w<sub>a</sub> is essentially
   unconstrained.
 * **Systematics matter.** Replacing the full covariance with diagonal errors shifts and shrinks the
   Ω<sub>m</sub>–Ω<sub>Λ</sub> contours (figure below), which shows why the off-diagonal calibration terms
@@ -101,7 +102,7 @@ Scolnic et al. 2022, ApJ 938, 113 · Brout et al. 2022, ApJ 938, 110 · Goodman 
 Foreman-Mackey et al. 2013, PASP 125, 306 · Skilling 2006, Bayesian Analysis 1, 833 · Chevallier &
 Polarski 2001, IJMPD 10, 213 · Linder 2003, PRL 90, 091301 · Riess et al. 1998, AJ 116, 1009 ·
 Perlmutter et al. 1999, ApJ 517, 565 · Gelman et al. 2013, *Bayesian Data Analysis* · Sokal 1997,
-*Monte Carlo Methods in Statistical Mechanics* · Kass & Raftery 1995, JASA 90, 773
+*Monte Carlo Methods in Statistical Mechanics*, NATO ASI Series, 131 · Kass & Raftery 1995, JASA 90, 773
 
 ---
 Abhinav Gupta · MIT licence
